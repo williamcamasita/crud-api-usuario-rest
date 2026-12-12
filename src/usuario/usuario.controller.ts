@@ -1,4 +1,4 @@
-import {Controller, Delete, Get, Post, Put} from '@nestjs/common';
+import {Body, Controller, Delete, Get, Param, Post, Put, Query} from '@nestjs/common';
 import { UsuarioService } from './usuario.service.js';
 
 @Controller()
@@ -9,27 +9,33 @@ export class UsuarioController {
     }
 
     @Get("/usuario")
-    funListar() {
+    funListar(@Query("nombre") nombre: string) {
+        console.log("Query nombre: ", nombre);
         return this.usService.listar();
     }
 
     @Post("/usuario")
-    funGuardar() {
-        return this.usService.guardar();
+    funGuardar(@Body() datos: any) {
+        console.log("BODY", datos);
+        return this.usService.guardar(datos);
     }
 
     @Get("/usuario/:id")
-    funMostrar() {
-        return this.usService.mostrar();
+    funMostrar(@Param("id") id: number) {
+        console.log("PARAM ", id);
+        return this.usService.mostrar(id);
     }
 
     @Put("/usuario/:id")
-        funModificar() {
-        return this.usService.modificar();
+        funModificar(@Param("id") id: number, @Body() datos: any) {
+        console.log("PARAM ", id);
+        console.log("BODY", datos);
+        return this.usService.modificar(id, datos);
     }
 
     @Delete("/usuario/:id")
-    funEliminar() { 
-        return this.usService.eliminar();
+    funEliminar(@Param("id") id: number) { 
+        console.log("PARAM ", id);
+        return this.usService.eliminar(id);
     }
 }

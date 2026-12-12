@@ -1,9 +1,27 @@
-GET http://localhost:3000/usuario
+GET http://localhost:3000/usuario?nombres=Juan
 ###
 POST http://localhost:3000/usuario
+
+Content-Type: application/json
+{
+    "nombre": "Carlos",
+    "correo": "carlos@mail.com",
+    "clave": "carlos54321"
+}
+
 ###
 GET http://localhost:3000/usuario/:7
 ###
 PUT http://localhost:3000/usuario/:5
-###
+Content-Type: application/json
+{
+    "nombre": "Carlos",
+    "correo": "carlos@mail.com",
+    "clave": "carlos54321"
+}
+
+
+
+
+### 
 DELETE http://localhost:3000/usuario/5
